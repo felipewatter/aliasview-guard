@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "views": [
+    {
+      "id": "public",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "nodes": [
+        {
+          "name": "web.example.",
+          "kind": "alias",
+          "target": "web.edge.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "web.edge.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "192.0.2.10",
+            "2001:db8::10"
+          ],
+          "dnssec": "secure"
+        },
+        {
+          "name": "admin.example.",
+          "kind": "nxdomain",
+          "target": null,
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "api.example.",
+          "kind": "alias",
+          "target": "api.edge.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "api.edge.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "192.0.2.20"
+          ],
+          "dnssec": "secure"
+        },
+        {
+          "name": "status.example.",
+          "kind": "alias",
+          "target": "status.edge.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "status.edge.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "192.0.2.30"
+          ],
+          "dnssec": "secure"
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "nodes": [
+        {
+          "name": "web.example.",
+          "kind": "alias",
+          "target": "web.internal.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "web.internal.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "10.0.0.10"
+          ],
+          "dnssec": "secure"
+        }
+      ]
+    }
+  ]
+}

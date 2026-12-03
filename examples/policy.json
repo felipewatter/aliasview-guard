@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "max_age_seconds": 7200,
+  "max_skew_seconds": 300,
+  "contracts": [
+    {
+      "id": "public-web",
+      "view": "public",
+      "name": "web.example.",
+      "expectation": "resolve",
+      "allowed_target_suffixes": [
+        "edge.example."
+      ],
+      "allowed_networks": [
+        "192.0.2.0/24",
+        "2001:db8::/32"
+      ],
+      "required_families": [
+        4,
+        6
+      ],
+      "require_dnssec": true,
+      "max_hops": 8,
+      "review_change": true
+    },
+    {
+      "id": "private-web",
+      "view": "private",
+      "name": "web.example.",
+      "expectation": "resolve",
+      "allowed_target_suffixes": [
+        "internal.example."
+      ],
+      "allowed_networks": [
+        "10.0.0.0/8"
+      ],
+      "required_families": [
+        4
+      ],
+      "require_dnssec": true,
+      "max_hops": 8,
+      "review_change": true
+    },
+    {
+      "id": "admin-hidden",
+      "view": "public",
+      "name": "admin.example.",
+      "expectation": "nxdomain",
+      "allowed_target_suffixes": [],
+      "allowed_networks": [],
+      "required_families": [],
+      "require_dnssec": true,
+      "max_hops": 8,
+      "review_change": true
+    },
+    {
+      "id": "api",
+      "view": "public",
+      "name": "api.example.",
+      "expectation": "resolve",
+      "allowed_target_suffixes": [
+        "edge.example."
+      ],
+      "allowed_networks": [
+        "192.0.2.0/24"
+      ],
+      "required_families": [
+        4
+      ],
+      "require_dnssec": true,
+      "max_hops": 8,
+      "review_change": true
+    },
+    {
+      "id": "status",
+      "view": "public",
+      "name": "status.example.",
+      "expectation": "resolve",
+      "allowed_target_suffixes": [
+        "edge.example."
+      ],
+      "allowed_networks": [
+        "192.0.2.0/24"
+      ],
+      "required_families": [
+        4
+      ],
+      "require_dnssec": true,
+      "max_hops": 8,
+      "review_change": true
+    }
+  ],
+  "separation": [
+    {
+      "id": "web-isolation",
+      "left": "public-web",
+      "right": "private-web"
+    }
+  ]
+}

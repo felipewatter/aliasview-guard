@@ -1,0 +1,3 @@
+# Security policy
+
+This experimental project analyzes supplied evidence only; it is not a DNS resolver, DNSSEC validator or proof of isolation. Do not submit production DNS data, addresses, credentials or incident records in public issues. Report security issues privately through GitHub private vulnerability reporting if enabled, or contact the maintainer privately using the GitHub profile. Include a minimal synthetic reproduction, affected version, expected/actual behavior and impact. Never attempt exploitation of third-party services. Maintainers will review reports; there is no guaranteed response SLA. Supported release: latest published version; no commercial support warranty.

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "views": [
+    {
+      "id": "public",
+      "observed_at": "2026-12-03T12:30:00Z",
+      "nodes": [
+        {
+          "name": "web.example.",
+          "kind": "alias",
+          "target": "unapproved.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "unapproved.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "10.0.0.10"
+          ],
+          "dnssec": "bogus"
+        },
+        {
+          "name": "admin.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "192.0.2.99"
+          ],
+          "dnssec": "secure"
+        },
+        {
+          "name": "api.example.",
+          "kind": "alias",
+          "target": "api.edge.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "api.edge.example.",
+          "kind": "alias",
+          "target": "api.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "status.example.",
+          "kind": "alias",
+          "target": "status.edge.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "observed_at": "2026-12-03T12:30:00Z",
+      "nodes": [
+        {
+          "name": "web.example.",
+          "kind": "alias",
+          "target": "web.internal.example.",
+          "addresses": [],
+          "dnssec": "secure"
+        },
+        {
+          "name": "web.internal.example.",
+          "kind": "address",
+          "target": null,
+          "addresses": [
+            "10.0.0.10"
+          ],
+          "dnssec": "secure"
+        }
+      ]
+    }
+  ]
+}
